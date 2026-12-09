@@ -42,13 +42,13 @@ I (..\driver\led\led.h)(0x6878A594)
 I (..\app\font\font.h)(0x6AA2998D)
 I (..\app\image\image.h)(0x6A7D5364)
 I (..\app\image\image_data.h)(0x6AA255FE)
-I (..\driver\esp32\esp32.h)(0x6A9FDC55)
+I (..\driver\esp32\esp32.h)(0x6B191623)
 I (..\app\board\board.h)(0x6A9A8F4E)
 I (..\app\page\welcome_page.h)(0x6AA53919)
 I (..\driver\rtc\rtc.h)(0x6AA53C75)
 I (..\driver\cpu_tick\cpu_tick.h)(0x6AA67673)
 I (..\app\wireless\wifi.h)(0x6A9FE2CA)
-I (..\app\mloop.h)(0x6AAFB793)
+I (..\app\mloop.h)(0x6B18B12D)
 I (..\driver\st7789\st7789.h)(0x6B174528)
 F (..\app\font\font16.c)(0x687FACA2)(--c99 --gnu -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\app\font -I ..\app\image -I ..\app\board -I ..\app\page -I ..\app\wireless -I ..\firmware\cmsis\core -I ..\firmware\cmsis\device -I ..\firmware\driver\inc -I ..\driver\aht20 -I ..\driver\st7789 -I ..\driver\led -I ..\driver\esp32 -I ..\driver\usart -I ..\driver\cpu_tick -I ..\driver\console -I ..\driver\rtc -I ..\app-D__UVISION_VERSION="543" -DSTM32F407xx -DSTM32F40_41xxx -DUSE_STDPERIPH_DRIVER -DHSE_VALUE="8000000"-o .\objects\font16.o --omf_browse .\objects\font16.crf --depend .\objects\font16.d)
 I (E:\Keil 5\ARM\Compiler\include\stdint.h)(0x5E8E3CC2)
@@ -130,11 +130,11 @@ I (E:\Keil 5\ARM\Compiler\include\stdio.h)(0x5E8E3CC2)
 I (E:\Keil 5\ARM\Compiler\include\stdbool.h)(0x5E8E3CC2)
 I (E:\Keil 5\ARM\Compiler\include\stdint.h)(0x5E8E3CC2)
 I (..\driver\cpu_tick\cpu_tick.h)(0x6AA67673)
-I (..\driver\esp32\esp32.h)(0x6A9FDC55)
+I (..\driver\esp32\esp32.h)(0x6B191623)
 I (..\app\page\welcome_page.h)(0x6AA53919)
 I (..\driver\rtc\rtc.h)(0x6AA53C75)
 I (..\app\wireless\wifi.h)(0x6A9FE2CA)
-F (..\app\mloop.c)(0x6AB26C21)(--c99 --gnu -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\app\font -I ..\app\image -I ..\app\board -I ..\app\page -I ..\app\wireless -I ..\firmware\cmsis\core -I ..\firmware\cmsis\device -I ..\firmware\driver\inc -I ..\driver\aht20 -I ..\driver\st7789 -I ..\driver\led -I ..\driver\esp32 -I ..\driver\usart -I ..\driver\cpu_tick -I ..\driver\console -I ..\driver\rtc -I ..\app-D__UVISION_VERSION="543" -DSTM32F407xx -DSTM32F40_41xxx -DUSE_STDPERIPH_DRIVER -DHSE_VALUE="8000000"-o .\objects\mloop.o --omf_browse .\objects\mloop.crf --depend .\objects\mloop.d)
+F (..\app\mloop.c)(0x6B192FEE)(--c99 --gnu -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\app\font -I ..\app\image -I ..\app\board -I ..\app\page -I ..\app\wireless -I ..\firmware\cmsis\core -I ..\firmware\cmsis\device -I ..\firmware\driver\inc -I ..\driver\aht20 -I ..\driver\st7789 -I ..\driver\led -I ..\driver\esp32 -I ..\driver\usart -I ..\driver\cpu_tick -I ..\driver\console -I ..\driver\rtc -I ..\app-D__UVISION_VERSION="543" -DSTM32F407xx -DSTM32F40_41xxx -DUSE_STDPERIPH_DRIVER -DHSE_VALUE="8000000"-o .\objects\mloop.o --omf_browse .\objects\mloop.crf --depend .\objects\mloop.d)
 I (E:\Keil 5\ARM\Compiler\include\stdint.h)(0x5E8E3CC2)
 I (E:\Keil 5\ARM\Compiler\include\stdbool.h)(0x5E8E3CC2)
 I (E:\Keil 5\ARM\Compiler\include\stdio.h)(0x5E8E3CC2)
@@ -177,7 +177,7 @@ I (..\driver\led\led.h)(0x6878A594)
 I (..\app\font\font.h)(0x6AA2998D)
 I (..\app\image\image.h)(0x6A7D5364)
 I (..\app\image\image_data.h)(0x6AA255FE)
-I (..\driver\esp32\esp32.h)(0x6A9FDC55)
+I (..\driver\esp32\esp32.h)(0x6B191623)
 I (..\app\board\board.h)(0x6A9A8F4E)
 I (..\app\page\welcome_page.h)(0x6AA53919)
 I (..\driver\rtc\rtc.h)(0x6AA53C75)
@@ -342,7 +342,7 @@ I (..\app\image\image.h)(0x6A7D5364)
 I (..\app\image\image_data.h)(0x6AA255FE)
 I (..\driver\cpu_tick\cpu_tick.h)(0x6AA67673)
 I (..\app\font\font.h)(0x6AA2998D)
-F (..\driver\esp32\esp32.c)(0x6B14C5E5)(--c99 --gnu -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\app\font -I ..\app\image -I ..\app\board -I ..\app\page -I ..\app\wireless -I ..\firmware\cmsis\core -I ..\firmware\cmsis\device -I ..\firmware\driver\inc -I ..\driver\aht20 -I ..\driver\st7789 -I ..\driver\led -I ..\driver\esp32 -I ..\driver\usart -I ..\driver\cpu_tick -I ..\driver\console -I ..\driver\rtc -I ..\app-D__UVISION_VERSION="543" -DSTM32F407xx -DSTM32F40_41xxx -DUSE_STDPERIPH_DRIVER -DHSE_VALUE="8000000"-o .\objects\esp32.o --omf_browse .\objects\esp32.crf --depend .\objects\esp32.d)
+F (..\driver\esp32\esp32.c)(0x6B191709)(--c99 --gnu -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\app\font -I ..\app\image -I ..\app\board -I ..\app\page -I ..\app\wireless -I ..\firmware\cmsis\core -I ..\firmware\cmsis\device -I ..\firmware\driver\inc -I ..\driver\aht20 -I ..\driver\st7789 -I ..\driver\led -I ..\driver\esp32 -I ..\driver\usart -I ..\driver\cpu_tick -I ..\driver\console -I ..\driver\rtc -I ..\app-D__UVISION_VERSION="543" -DSTM32F407xx -DSTM32F40_41xxx -DUSE_STDPERIPH_DRIVER -DHSE_VALUE="8000000"-o .\objects\esp32.o --omf_browse .\objects\esp32.crf --depend .\objects\esp32.d)
 I (E:\Keil 5\ARM\Compiler\include\stdint.h)(0x5E8E3CC2)
 I (E:\Keil 5\ARM\Compiler\include\stdio.h)(0x5E8E3CC2)
 I (E:\Keil 5\ARM\Compiler\include\string.h)(0x5E8E3CC2)
@@ -382,7 +382,7 @@ I (..\firmware\driver\inc\stm32f4xx_dac.h)(0x67F66B73)
 I (..\firmware\driver\inc\stm32f4xx_dcmi.h)(0x67F66B73)
 I (..\firmware\driver\inc\stm32f4xx_fsmc.h)(0x67F66B73)
 I (..\driver\cpu_tick\cpu_tick.h)(0x6AA67673)
-I (..\driver\esp32\esp32.h)(0x6A9FDC55)
+I (..\driver\esp32\esp32.h)(0x6B191623)
 I (..\app\page\welcome_page.h)(0x6AA53919)
 I (..\driver\rtc\rtc.h)(0x6AA53C75)
 F (..\driver\cpu_tick\cpu_tick.c)(0x6AA6765C)(--c99 --gnu -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\app\font -I ..\app\image -I ..\app\board -I ..\app\page -I ..\app\wireless -I ..\firmware\cmsis\core -I ..\firmware\cmsis\device -I ..\firmware\driver\inc -I ..\driver\aht20 -I ..\driver\st7789 -I ..\driver\led -I ..\driver\esp32 -I ..\driver\usart -I ..\driver\cpu_tick -I ..\driver\console -I ..\driver\rtc -I ..\app-D__UVISION_VERSION="543" -DSTM32F407xx -DSTM32F40_41xxx -DUSE_STDPERIPH_DRIVER -DHSE_VALUE="8000000"-o .\objects\cpu_tick.o --omf_browse .\objects\cpu_tick.crf --depend .\objects\cpu_tick.d)

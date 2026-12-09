@@ -33,6 +33,16 @@ typedef struct
     float temperature;
 } weather_info_t;
 
+typedef enum
+{
+    AT_HTTP_WAITING = 0, /* 还在等，下次再来 */
+    AT_HTTP_DONE,        /* 完成，response 里有数据 */
+    AT_HTTP_FAILED,      /* 出错或超时 */
+} at_http_result_t;
+
+bool esp_at_http_start(const char *url);
+at_http_result_t esp_at_http_poll(const char **response);
+
 bool esp_at_init(void);
 bool esp_at_wait_ready(uint32_t timeout);
 bool esp_at_write_command(const char *command, uint32_t timeout);

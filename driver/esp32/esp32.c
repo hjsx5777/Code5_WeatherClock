@@ -63,6 +63,15 @@ static void esp_at_usart_init(void)
 
     USART_Init(USART2, &USART_InitStructure);
     USART_Cmd(USART2, ENABLE);
+
+    USART_ITConfig(USART2, USART_IT_RXNE, ENABLE);
+
+    NVIC_InitTypeDef NVIC_InitStructure;
+    NVIC_InitStructure.NVIC_IRQChannel = USART2_IRQn;
+    NVIC_InitStructure.NVIC_IRQChannelPreemptionPriority = 5;
+    NVIC_InitStructure.NVIC_IRQChannelSubPriority = 0;
+    NVIC_InitStructure.NVIC_IRQChannelCmd = ENABLE;
+    NVIC_Init(&NVIC_InitStructure);
 }
 
 bool esp_at_init(void)
@@ -115,7 +124,39 @@ static at_ack_t match_internal_ack(const char *str)
     return AT_ACK_NONE;
 }
 
-static at_ack_t esp_at_usart_wait_receive(uint32_t timeout)
+/* ---------- ESP32 接收：中断写入，主循环读出 ---------- */
+#define ESP_RX_SIZE 2048 /* 必须是 2 的幂 */
+static volatile uint8_t esp_rx_buf[ESP_RX_SIZE];
+static volatile uint16_t esp_rx_head; /* 中断里写 */
+static volatile uint16_t esp_rx_tail; /* 主循环读 */
+
+void USART2_IRQHandler(void)
+{
+    if (USART_GetITStatus(USART2, USART_IT_RXNE) != RESET)
+    {
+        uint8_t data = (uint8_t)USART_ReceiveData(USART2);
+        uint16_t next = (uint16_t)((esp_rx_head + 1) & (ESP_RX_SIZE - 1));
+
+        if (next != esp_rx_tail) /* 满了就丢弃，绝不覆盖未读数据 */
+        {
+            esp_rx_buf[esp_rx_head] = data;
+            esp_rx_head = next;
+        }
+        USART_ClearITPendingBit(USART2, USART_IT_RXNE);
+    }
+}
+
+static bool esp_rx_pop(uint8_t *data)
+{
+    if (esp_rx_tail == esp_rx_head)//代表缓冲区空的
+        return false;
+
+    *data = esp_rx_buf[esp_rx_tail];
+    esp_rx_tail = (uint16_t)((esp_rx_tail + 1) & (ESP_RX_SIZE - 1));
+    return true;
+}
+
+/* static at_ack_t esp_at_usart_wait_receive(uint32_t timeout)
 {
     uint32_t rxlen = 0;
     const char *line = rxbuf;
@@ -130,6 +171,38 @@ static at_ack_t esp_at_usart_wait_receive(uint32_t timeout)
                 return AT_ACK_NONE;
         }
         rxbuf[rxlen++] = USART_ReceiveData(USART2);
+        rxbuf[rxlen] = '\0';
+        if (rxbuf[rxlen - 1] == '\n')
+        {
+            at_ack_t ack = match_internal_ack(line);
+            if (ack != AT_ACK_NONE)
+                return ack;
+            line = rxbuf + rxlen;
+        }
+    }
+
+    return AT_ACK_NONE;
+} */
+
+static at_ack_t esp_at_usart_wait_receive(uint32_t timeout)
+{
+    uint32_t rxlen = 0;
+    const char *line = rxbuf;
+    uint64_t start = cpu_get_ms();
+
+    rxbuf[0] = '\0';
+    while (rxlen < sizeof(rxbuf) - 1)
+    {
+        uint8_t c;
+
+        if (!esp_rx_pop(&c))
+        {
+            if (cpu_get_ms() - start >= timeout)
+                return AT_ACK_NONE;
+            continue;
+        }
+
+        rxbuf[rxlen++] = (char)c;
         rxbuf[rxlen] = '\0';
         if (rxbuf[rxlen - 1] == '\n')
         {
@@ -339,6 +412,97 @@ const char *esp_at_http_get(const char *url)
     snprintf(txbuf, sizeof(rxbuf), "AT+HTTPCLIENT=2,1,\"%s\",,,2", url);
     bool ret = esp_at_write_command(txbuf, 5000);
     return ret ? esp_at_get_response() : NULL;
+}
+
+
+/* ================== 非阻塞 HTTP ================== */
+
+typedef enum
+{
+    AT_HTTP_IDLE = 0,
+    AT_HTTP_WAIT,
+} at_http_state_t;
+
+static at_http_state_t http_state = AT_HTTP_IDLE;
+static uint64_t http_deadline;
+static uint32_t at_rxlen;    /* 已经收进 rxbuf 的字节数 */
+static uint32_t at_line_off; /* 当前行在 rxbuf 中的起始位置 */
+static uint32_t poll_div;    /* 见下面"细节 2" */
+
+/* 把环形缓冲里的字节全部抽进 rxbuf，逐行匹配 ack；返回 NONE = 还没有结论 */
+static at_ack_t esp_at_rx_poll(void)
+{
+    uint8_t c;
+
+    while (esp_rx_pop(&c))
+    {
+        if (at_rxlen >= sizeof(rxbuf) - 1)
+            return AT_ACK_NONE; /* 满了，交给超时兜底 */
+
+        rxbuf[at_rxlen++] = (char)c;
+        rxbuf[at_rxlen] = '\0';
+
+        if (c == '\n')
+        {
+            at_ack_t ack = match_internal_ack(rxbuf + at_line_off);
+            if (ack != AT_ACK_NONE)
+                return ack;
+            at_line_off = at_rxlen;
+        }
+    }
+    return AT_ACK_NONE;
+}
+
+/* 发命令，立刻返回 */
+bool esp_at_http_start(const char *url)
+{
+    if (http_state != AT_HTTP_IDLE)
+        return false; /* 上一笔还没结束 */
+
+    snprintf(rxbuf, sizeof(rxbuf), "AT+HTTPCLIENT=2,1,\"%s\",,,2", url);
+    esp_at_usart_write(rxbuf); /* 必须发完才能清 rxbuf  */
+
+    at_rxlen = 0;
+    at_line_off = 0;
+    rxbuf[0] = '\0';
+
+    http_deadline = cpu_get_ms() + 5000;
+    http_state = AT_HTTP_WAIT;
+    return true;
+}
+
+/* 每次主循环调用一次：还在等 → WAITING；好了 → DONE/FAILED */
+at_http_result_t esp_at_http_poll(const char **response)
+{
+    at_ack_t ack;
+
+    if (http_state != AT_HTTP_WAIT)
+        return AT_HTTP_FAILED;
+
+    ack = esp_at_rx_poll();
+
+    if (ack == AT_ACK_OK)
+    {
+        http_state = AT_HTTP_IDLE;
+        if (response)
+            *response = rxbuf;
+        return AT_HTTP_DONE;
+    }
+
+    if (ack != AT_ACK_NONE) /* ERROR / busy */
+    {
+        http_state = AT_HTTP_IDLE;
+        return AT_HTTP_FAILED;
+    }
+
+    /* 细节 2：不要每次都做 64 位除法 */
+    if ((++poll_div & 0x3F) == 0 && cpu_get_ms() >= http_deadline)
+    {
+        http_state = AT_HTTP_IDLE;
+        return AT_HTTP_FAILED;
+    }
+
+    return AT_HTTP_WAITING;
 }
 
 bool parse_seniverse_response(const char *response, weather_info_t *info)
