@@ -1,0 +1,52 @@
+.\objects\mloop.o: ..\app\mloop.c
+.\objects\mloop.o: E:\Keil 5\ARM\Compiler\Bin\..\include\stdint.h
+.\objects\mloop.o: E:\Keil 5\ARM\Compiler\Bin\..\include\stdbool.h
+.\objects\mloop.o: E:\Keil 5\ARM\Compiler\Bin\..\include\stdio.h
+.\objects\mloop.o: E:\Keil 5\ARM\Compiler\Bin\..\include\string.h
+.\objects\mloop.o: ..\driver\led\led_desc.h
+.\objects\mloop.o: ..\firmware\cmsis\device\stm32f4xx.h
+.\objects\mloop.o: ..\firmware\cmsis\core\core_cm4.h
+.\objects\mloop.o: ..\firmware\cmsis\core\core_cmInstr.h
+.\objects\mloop.o: ..\firmware\cmsis\core\core_cmFunc.h
+.\objects\mloop.o: ..\firmware\cmsis\core\core_cmSimd.h
+.\objects\mloop.o: ..\firmware\cmsis\device\system_stm32f4xx.h
+.\objects\mloop.o: ..\firmware\cmsis\device\stm32f4xx_conf.h
+.\objects\mloop.o: ..\firmware\driver\inc\stm32f4xx_adc.h
+.\objects\mloop.o: ..\firmware\cmsis\device\stm32f4xx.h
+.\objects\mloop.o: ..\firmware\driver\inc\stm32f4xx_crc.h
+.\objects\mloop.o: ..\firmware\driver\inc\stm32f4xx_dbgmcu.h
+.\objects\mloop.o: ..\firmware\driver\inc\stm32f4xx_dma.h
+.\objects\mloop.o: ..\firmware\driver\inc\stm32f4xx_exti.h
+.\objects\mloop.o: ..\firmware\driver\inc\stm32f4xx_flash.h
+.\objects\mloop.o: ..\firmware\driver\inc\stm32f4xx_gpio.h
+.\objects\mloop.o: ..\firmware\driver\inc\stm32f4xx_i2c.h
+.\objects\mloop.o: ..\firmware\driver\inc\stm32f4xx_iwdg.h
+.\objects\mloop.o: ..\firmware\driver\inc\stm32f4xx_pwr.h
+.\objects\mloop.o: ..\firmware\driver\inc\stm32f4xx_rcc.h
+.\objects\mloop.o: ..\firmware\driver\inc\stm32f4xx_rtc.h
+.\objects\mloop.o: ..\firmware\driver\inc\stm32f4xx_sdio.h
+.\objects\mloop.o: ..\firmware\driver\inc\stm32f4xx_spi.h
+.\objects\mloop.o: ..\firmware\driver\inc\stm32f4xx_syscfg.h
+.\objects\mloop.o: ..\firmware\driver\inc\stm32f4xx_tim.h
+.\objects\mloop.o: ..\firmware\driver\inc\stm32f4xx_usart.h
+.\objects\mloop.o: ..\firmware\driver\inc\stm32f4xx_wwdg.h
+.\objects\mloop.o: ..\firmware\driver\inc\misc.h
+.\objects\mloop.o: ..\firmware\driver\inc\stm32f4xx_cryp.h
+.\objects\mloop.o: ..\firmware\driver\inc\stm32f4xx_hash.h
+.\objects\mloop.o: ..\firmware\driver\inc\stm32f4xx_rng.h
+.\objects\mloop.o: ..\firmware\driver\inc\stm32f4xx_can.h
+.\objects\mloop.o: ..\firmware\driver\inc\stm32f4xx_dac.h
+.\objects\mloop.o: ..\firmware\driver\inc\stm32f4xx_dcmi.h
+.\objects\mloop.o: ..\firmware\driver\inc\stm32f4xx_fsmc.h
+.\objects\mloop.o: ..\driver\led\led.h
+.\objects\mloop.o: ..\app\font\font.h
+.\objects\mloop.o: ..\app\image\image.h
+.\objects\mloop.o: ..\app\image\image_data.h
+.\objects\mloop.o: ..\app\image\image_data.h
+.\objects\mloop.o: ..\driver\esp32\esp32.h
+.\objects\mloop.o: ..\app\board\board.h
+.\objects\mloop.o: ..\app\page\welcome_page.h
+.\objects\mloop.o: ..\driver\rtc\rtc.h
+.\objects\mloop.o: ..\driver\cpu_tick\cpu_tick.h
+.\objects\mloop.o: ..\app\wireless\wifi.h
+.\objects\mloop.o: ..\driver\aht20\aht20.h

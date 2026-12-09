@@ -1,0 +1,44 @@
+.\objects\esp32.o: ..\driver\esp32\esp32.c
+.\objects\esp32.o: E:\Keil 5\ARM\Compiler\Bin\..\include\stdint.h
+.\objects\esp32.o: E:\Keil 5\ARM\Compiler\Bin\..\include\stdio.h
+.\objects\esp32.o: E:\Keil 5\ARM\Compiler\Bin\..\include\string.h
+.\objects\esp32.o: E:\Keil 5\ARM\Compiler\Bin\..\include\stdbool.h
+.\objects\esp32.o: E:\Keil 5\ARM\Compiler\Bin\..\include\stdlib.h
+.\objects\esp32.o: ..\firmware\cmsis\device\stm32f4xx.h
+.\objects\esp32.o: ..\firmware\cmsis\core\core_cm4.h
+.\objects\esp32.o: ..\firmware\cmsis\core\core_cmInstr.h
+.\objects\esp32.o: ..\firmware\cmsis\core\core_cmFunc.h
+.\objects\esp32.o: ..\firmware\cmsis\core\core_cmSimd.h
+.\objects\esp32.o: ..\firmware\cmsis\device\system_stm32f4xx.h
+.\objects\esp32.o: ..\firmware\cmsis\device\stm32f4xx_conf.h
+.\objects\esp32.o: ..\firmware\driver\inc\stm32f4xx_adc.h
+.\objects\esp32.o: ..\firmware\cmsis\device\stm32f4xx.h
+.\objects\esp32.o: ..\firmware\driver\inc\stm32f4xx_crc.h
+.\objects\esp32.o: ..\firmware\driver\inc\stm32f4xx_dbgmcu.h
+.\objects\esp32.o: ..\firmware\driver\inc\stm32f4xx_dma.h
+.\objects\esp32.o: ..\firmware\driver\inc\stm32f4xx_exti.h
+.\objects\esp32.o: ..\firmware\driver\inc\stm32f4xx_flash.h
+.\objects\esp32.o: ..\firmware\driver\inc\stm32f4xx_gpio.h
+.\objects\esp32.o: ..\firmware\driver\inc\stm32f4xx_i2c.h
+.\objects\esp32.o: ..\firmware\driver\inc\stm32f4xx_iwdg.h
+.\objects\esp32.o: ..\firmware\driver\inc\stm32f4xx_pwr.h
+.\objects\esp32.o: ..\firmware\driver\inc\stm32f4xx_rcc.h
+.\objects\esp32.o: ..\firmware\driver\inc\stm32f4xx_rtc.h
+.\objects\esp32.o: ..\firmware\driver\inc\stm32f4xx_sdio.h
+.\objects\esp32.o: ..\firmware\driver\inc\stm32f4xx_spi.h
+.\objects\esp32.o: ..\firmware\driver\inc\stm32f4xx_syscfg.h
+.\objects\esp32.o: ..\firmware\driver\inc\stm32f4xx_tim.h
+.\objects\esp32.o: ..\firmware\driver\inc\stm32f4xx_usart.h
+.\objects\esp32.o: ..\firmware\driver\inc\stm32f4xx_wwdg.h
+.\objects\esp32.o: ..\firmware\driver\inc\misc.h
+.\objects\esp32.o: ..\firmware\driver\inc\stm32f4xx_cryp.h
+.\objects\esp32.o: ..\firmware\driver\inc\stm32f4xx_hash.h
+.\objects\esp32.o: ..\firmware\driver\inc\stm32f4xx_rng.h
+.\objects\esp32.o: ..\firmware\driver\inc\stm32f4xx_can.h
+.\objects\esp32.o: ..\firmware\driver\inc\stm32f4xx_dac.h
+.\objects\esp32.o: ..\firmware\driver\inc\stm32f4xx_dcmi.h
+.\objects\esp32.o: ..\firmware\driver\inc\stm32f4xx_fsmc.h
+.\objects\esp32.o: ..\driver\cpu_tick\cpu_tick.h
+.\objects\esp32.o: ..\driver\esp32\esp32.h
+.\objects\esp32.o: ..\app\page\welcome_page.h
+.\objects\esp32.o: ..\driver\rtc\rtc.h

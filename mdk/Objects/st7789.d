@@ -1,0 +1,44 @@
+.\objects\st7789.o: ..\driver\st7789\st7789.c
+.\objects\st7789.o: ..\firmware\cmsis\device\stm32f4xx.h
+.\objects\st7789.o: ..\firmware\cmsis\core\core_cm4.h
+.\objects\st7789.o: E:\Keil 5\ARM\Compiler\Bin\..\include\stdint.h
+.\objects\st7789.o: ..\firmware\cmsis\core\core_cmInstr.h
+.\objects\st7789.o: ..\firmware\cmsis\core\core_cmFunc.h
+.\objects\st7789.o: ..\firmware\cmsis\core\core_cmSimd.h
+.\objects\st7789.o: ..\firmware\cmsis\device\system_stm32f4xx.h
+.\objects\st7789.o: ..\firmware\cmsis\device\stm32f4xx_conf.h
+.\objects\st7789.o: ..\firmware\driver\inc\stm32f4xx_adc.h
+.\objects\st7789.o: ..\firmware\cmsis\device\stm32f4xx.h
+.\objects\st7789.o: ..\firmware\driver\inc\stm32f4xx_crc.h
+.\objects\st7789.o: ..\firmware\driver\inc\stm32f4xx_dbgmcu.h
+.\objects\st7789.o: ..\firmware\driver\inc\stm32f4xx_dma.h
+.\objects\st7789.o: ..\firmware\driver\inc\stm32f4xx_exti.h
+.\objects\st7789.o: ..\firmware\driver\inc\stm32f4xx_flash.h
+.\objects\st7789.o: ..\firmware\driver\inc\stm32f4xx_gpio.h
+.\objects\st7789.o: ..\firmware\driver\inc\stm32f4xx_i2c.h
+.\objects\st7789.o: ..\firmware\driver\inc\stm32f4xx_iwdg.h
+.\objects\st7789.o: ..\firmware\driver\inc\stm32f4xx_pwr.h
+.\objects\st7789.o: ..\firmware\driver\inc\stm32f4xx_rcc.h
+.\objects\st7789.o: ..\firmware\driver\inc\stm32f4xx_rtc.h
+.\objects\st7789.o: ..\firmware\driver\inc\stm32f4xx_sdio.h
+.\objects\st7789.o: ..\firmware\driver\inc\stm32f4xx_spi.h
+.\objects\st7789.o: ..\firmware\driver\inc\stm32f4xx_syscfg.h
+.\objects\st7789.o: ..\firmware\driver\inc\stm32f4xx_tim.h
+.\objects\st7789.o: ..\firmware\driver\inc\stm32f4xx_usart.h
+.\objects\st7789.o: ..\firmware\driver\inc\stm32f4xx_wwdg.h
+.\objects\st7789.o: ..\firmware\driver\inc\misc.h
+.\objects\st7789.o: ..\firmware\driver\inc\stm32f4xx_cryp.h
+.\objects\st7789.o: ..\firmware\driver\inc\stm32f4xx_hash.h
+.\objects\st7789.o: ..\firmware\driver\inc\stm32f4xx_rng.h
+.\objects\st7789.o: ..\firmware\driver\inc\stm32f4xx_can.h
+.\objects\st7789.o: ..\firmware\driver\inc\stm32f4xx_dac.h
+.\objects\st7789.o: ..\firmware\driver\inc\stm32f4xx_dcmi.h
+.\objects\st7789.o: ..\firmware\driver\inc\stm32f4xx_fsmc.h
+.\objects\st7789.o: E:\Keil 5\ARM\Compiler\Bin\..\include\stdbool.h
+.\objects\st7789.o: E:\Keil 5\ARM\Compiler\Bin\..\include\string.h
+.\objects\st7789.o: ..\driver\st7789\st7789.h
+.\objects\st7789.o: ..\app\image\image.h
+.\objects\st7789.o: ..\app\image\image_data.h
+.\objects\st7789.o: ..\app\image\image_data.h
+.\objects\st7789.o: ..\driver\cpu_tick\cpu_tick.h
+.\objects\st7789.o: ..\app\font\font.h
